@@ -73,7 +73,7 @@ const STEPS: {
   {
     id: "review",
     title: "Review & Submit",
-    subtitle: "Verify all 32 features before running the Random Forest model.",
+    subtitle: "Verify all 32 details before generating your estimate with the Student Performance Predictor.",
     fields: [],
   },
 ];
@@ -562,9 +562,9 @@ export function PredictionWizard() {
           {stepIndex === 5 ? (
             <div className="space-y-5">
               <p className="text-sm text-[#516270]">
-                Review your 32 inputs below. Submitting sends this payload to the
-                FastAPI backend, which calls the Random Forest model and saves the
-                prediction to your history.
+                Review your 32 inputs below. Submitting sends your details to
+                our Student Performance Predictor and saves the estimate to your
+                history.
               </p>
               <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] p-4 text-xs sm:grid-cols-4">
                 {Object.entries(valuesSnapshot).map(([key, value]) => (

@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   title: "EduMind AI — Student Performance Prediction & Personalized Learning",
   description:
     "Academic analytics platform providing ML-powered student grade estimation and structured learning guidance.",
+  icons: {
+    icon: "/Neon%20Book%20and%20Graduation%20Cap%20Logo.png",
+    shortcut: "/Neon%20Book%20and%20Graduation%20Cap%20Logo.png",
+    apple: "/Neon%20Book%20and%20Graduation%20Cap%20Logo.png",
+  },
 };
 
 export default function RootLayout({

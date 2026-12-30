@@ -2,11 +2,12 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { classifyPredictedGrade } from "@/features/recommendations/rules";
 import { fetchPredictionHistory } from "@/lib/api/predictions";
+import { formatPredictorName } from "@/lib/utils/formatters";
 import type { PredictionRecordResponse } from "@/types/api";
 
 export default function PredictionHistoryPage() {
@@ -55,6 +56,7 @@ export default function PredictionHistoryPage() {
     if (!q) return records;
     return records.filter(
       (item) =>
+        formatPredictorName(item.model_name).toLowerCase().includes(q) ||
         item.model_name.toLowerCase().includes(q) ||
         item.target.toLowerCase().includes(q) ||
         item.predicted_grade.toFixed(2).includes(q) ||
@@ -84,9 +86,8 @@ export default function PredictionHistoryPage() {
           </div>
           <Link
             href="/dashboard/predict"
-            className="inline-flex items-center gap-2 self-start rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
+            className="inline-flex items-center self-start rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
           >
-            <Sparkles className="h-4 w-4" />
             New prediction
           </Link>
         </div>
@@ -153,7 +154,7 @@ export default function PredictionHistoryPage() {
                       <th className="px-4 py-3 font-medium">Date &amp; Time</th>
                       <th className="px-4 py-3 font-medium">Estimated Grade</th>
                       <th className="px-4 py-3 font-medium">Band</th>
-                      <th className="px-4 py-3 font-medium">Model</th>
+                      <th className="px-4 py-3 font-medium">Predictor</th>
                       <th className="px-4 py-3 font-medium">Target</th>
                       <th className="px-4 py-3 font-medium text-right">
                         Details
@@ -188,7 +189,7 @@ export default function PredictionHistoryPage() {
                             </span>
                           </td>
                           <td className="whitespace-nowrap px-4 py-3.5 text-[#516270]">
-                            {item.model_name}
+                            {formatPredictorName(item.model_name, "short")}
                           </td>
                           <td className="whitespace-nowrap px-4 py-3.5 text-[#516270]">
                             {item.target}

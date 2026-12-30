@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { useAuth } from "@/features/auth/auth-context";
 
 export function PublicNavbar() {
@@ -21,14 +22,9 @@ export function PublicNavbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[#172B3A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16856B] rounded-md"
+          className="flex items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16856B]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#16856B] text-sm font-semibold text-white">
-            E
-          </span>
-          <span className="text-base font-semibold tracking-tight">
-            EduMind AI
-          </span>
+          <BrandLogo size="md" />
         </Link>
 
         <nav

@@ -16,7 +16,7 @@ const FEATURES = [
   {
     title: "Student Performance Prediction",
     description:
-      "Estimate final period grade (G3 on a 0–20 scale) using a trained Random Forest Regressor served through our FastAPI backend.",
+      "This tool studies information about your studies, habits and previous academic performance to estimate your possible final score (G3 on a 0–20 scale).",
     icon: BarChart3,
   },
   {
@@ -62,7 +62,7 @@ const WORKFLOW_STEPS = [
     step: "03",
     title: "Receive a performance prediction",
     description:
-      "The backend validates all 32 features and requests an estimate from the trained Random Forest model.",
+      "The system validates all 32 inputs and generates an estimate using our Student Performance Predictor.",
   },
   {
     step: "04",
@@ -130,7 +130,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="rounded-full border border-[#CDE4DC] bg-[#E6F2EE] px-2.5 py-0.5 text-xs font-medium text-[#16856B]">
-                    Random Forest
+                    Performance Predictor
                   </span>
                 </div>
 

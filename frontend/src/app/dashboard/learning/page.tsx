@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Info, Sparkles } from "lucide-react";
+import { BookOpen, Info } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { StatusBanner } from "@/components/ui/status-banner";
 import {
@@ -112,9 +112,8 @@ export default function LearningRecommendationsPage() {
             </p>
             <Link
               href="/dashboard/predict"
-              className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white"
+              className="mt-5 inline-flex items-center rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white"
             >
-              <Sparkles className="h-4 w-4" />
               Predict performance
             </Link>
           </div>

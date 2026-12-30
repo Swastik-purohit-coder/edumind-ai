@@ -10,7 +10,7 @@ const FEATURE_GROUPS = [
   },
   {
     heading: "Server-Validated ML Inference",
-    body: "Requests are authenticated by the FastAPI backend and forwarded to the deployed Random Forest service—never directly from the browser.",
+    body: "Requests are authenticated by the backend and processed by our Student Performance Predictor—never directly from the browser.",
   },
   {
     heading: "Persisted Prediction History",

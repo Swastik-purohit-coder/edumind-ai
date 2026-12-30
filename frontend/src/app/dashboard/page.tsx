@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { PredictionTrendChart } from "@/components/charts/prediction-trend-chart";
 import { StatusBanner } from "@/components/ui/status-banner";
@@ -15,6 +15,7 @@ import {
   fetchPredictionHistory,
   getLastPredictionContext,
 } from "@/lib/api/predictions";
+import { formatPredictorName } from "@/lib/utils/formatters";
 import type { PredictionRecordResponse } from "@/types/api";
 
 function getTimeGreeting(): string {
@@ -87,9 +88,8 @@ export default function DashboardOverviewPage() {
           </div>
           <Link
             href="/dashboard/predict"
-            className="inline-flex items-center gap-2 self-start rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56]"
+            className="inline-flex items-center self-start rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56]"
           >
-            <Sparkles className="h-4 w-4" />
             Generate prediction
           </Link>
         </div>
@@ -122,10 +122,7 @@ export default function DashboardOverviewPage() {
         ) : !latest ? (
           /* Empty State */
           <div className="rounded-xl border border-[#E3E7E1] bg-white p-8 text-center sm:p-12">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#CDE4DC] bg-[#E6F2EE] text-[#16856B]">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 text-lg font-semibold text-[#172B3A]">
+            <h2 className="text-lg font-semibold text-[#172B3A]">
               No predictions recorded yet
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#516270]">
@@ -193,10 +190,10 @@ export default function DashboardOverviewPage() {
 
               <div className="rounded-xl border border-[#E3E7E1] bg-white p-5">
                 <p className="text-xs font-medium uppercase tracking-wider text-[#516270]">
-                  Model &amp; Saved Runs
+                  Predictor &amp; Saved Runs
                 </p>
                 <p className="mt-3 text-base font-semibold text-[#172B3A]">
-                  {latest.model_name}
+                  {formatPredictorName(latest.model_name)}
                 </p>
                 <p className="mt-2 text-xs text-[#516270]">
                   {predictions.length} total{" "}
@@ -247,7 +244,7 @@ export default function DashboardOverviewPage() {
                         <th className="py-2.5 pr-4 font-medium">
                           Estimated G3
                         </th>
-                        <th className="py-2.5 font-medium">Model</th>
+                        <th className="py-2.5 font-medium">Predictor</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E3E7E1]">
@@ -260,7 +257,7 @@ export default function DashboardOverviewPage() {
                             {item.predicted_grade.toFixed(2)} / 20
                           </td>
                           <td className="py-3 text-[#516270]">
-                            {item.model_name}
+                            {formatPredictorName(item.model_name, "short")}
                           </td>
                         </tr>
                       ))}

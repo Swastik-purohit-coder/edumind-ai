@@ -17,8 +17,10 @@ export default function AboutPage() {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[#516270]">
           EduMind AI pairs a dedicated FastAPI application backend and Neon
-          PostgreSQL database with a trained Random Forest inference service to
-          help students estimate their final period grade (G3) and turn that
+          PostgreSQL database with our Student Performance Predictor to help
+          students estimate their final period grade (G3). This tool studies
+          information about your studies, habits and previous academic
+          performance to estimate your possible final score and turn that
           signal into structured study habits.
         </p>
 

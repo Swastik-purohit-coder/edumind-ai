@@ -29,10 +29,15 @@ def normalize_database_url(raw_url: str | None) -> str | None:
 
 
 def parse_cors_origins(raw_origins: str | None) -> List[str]:
-    """Parse comma-separated CORS origins from environment variables."""
+    """Parse comma-separated CORS origins, stripping trailing slashes and wildcards."""
     if not raw_origins:
         return []
-    return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    cleaned: List[str] = []
+    for origin in raw_origins.split(","):
+        normalized = origin.strip().rstrip("/")
+        if normalized and normalized != "*":
+            cleaned.append(normalized)
+    return cleaned
 
 
 class Settings(BaseModel):
@@ -50,11 +55,15 @@ class Settings(BaseModel):
     ml_service_timeout_seconds: float = Field(default=15.0, gt=0)
 
     cors_origins: List[str] = Field(default_factory=list)
+    cors_origin_regex: str | None = Field(default=None)
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     """Load and cache application settings from environment variables."""
+    raw_origins = os.getenv("FRONTEND_ORIGINS") or os.getenv(
+        "CORS_ORIGINS", "http://localhost:3000"
+    )
     return Settings(
         app_name=os.getenv("APP_NAME", "EduMind AI Backend"),
         app_env=os.getenv("APP_ENV", "development"),
@@ -68,9 +77,8 @@ def get_settings() -> Settings:
         ml_service_timeout_seconds=float(
             os.getenv("ML_SERVICE_TIMEOUT_SECONDS", "15.0")
         ),
-        cors_origins=parse_cors_origins(
-            os.getenv("CORS_ORIGINS", "http://localhost:3000")
-        ),
+        cors_origins=parse_cors_origins(raw_origins),
+        cors_origin_regex=os.getenv("CORS_ORIGIN_REGEX") or None,
     )
 
 

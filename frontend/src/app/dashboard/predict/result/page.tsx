@@ -3,7 +3,7 @@
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, BookOpen, History, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, History } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { GradeProgressionChart } from "@/components/prediction/grade-progression-chart";
 import { StatusBanner } from "@/components/ui/status-banner";
@@ -15,6 +15,7 @@ import {
   fetchPredictionHistory,
   getLastPredictionContext,
 } from "@/lib/api/predictions";
+import { formatPredictorName } from "@/lib/utils/formatters";
 import type { PredictionRecordResponse, StudentFeaturesInput } from "@/types/api";
 
 function PredictionResultContent() {
@@ -175,9 +176,9 @@ function PredictionResultContent() {
         {/* Metadata Strip */}
         <dl className="mt-6 grid gap-4 border-t border-[#E3E7E1] pt-5 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-xs text-[#516270]">Model</dt>
+            <dt className="text-xs text-[#516270]">Predictor</dt>
             <dd className="mt-0.5 font-medium text-[#172B3A]">
-              {record.model_name}
+              {formatPredictorName(record.model_name)}
             </dd>
           </div>
           <div>
@@ -195,8 +196,9 @@ function PredictionResultContent() {
         </dl>
 
         <p className="mt-4 text-xs text-[#516270]">
-          Disclosure: This value is a statistical estimate from the UCI Student
-          Performance Random Forest model, not a guaranteed examination result.
+          Your performance estimate is generated using our Student Performance
+          Predictor based on the UCI Student Performance dataset. Estimates are
+          not guaranteed examination results.
         </p>
       </section>
 
@@ -282,9 +284,8 @@ function PredictionResultContent() {
         </Link>
         <Link
           href="/dashboard/predict"
-          className="inline-flex items-center gap-2 rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
+          className="inline-flex items-center rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
         >
-          <Sparkles className="h-4 w-4" />
           Generate another prediction
         </Link>
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BarChart3,
   BookOpen,
   History,
   LayoutDashboard,
@@ -12,12 +13,12 @@ import {
   Menu,
   Settings,
   Shield,
-  Sparkles,
   User,
   Users,
   X,
 } from "lucide-react";
 import { useAuth } from "@/features/auth/auth-context";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { StatusBanner } from "@/components/ui/status-banner";
 
 interface NavItem {
@@ -28,7 +29,7 @@ interface NavItem {
 
 const STUDENT_NAV: NavItem[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Predict Performance", href: "/dashboard/predict", icon: Sparkles },
+  { label: "Predict Performance", href: "/dashboard/predict", icon: BarChart3 },
   { label: "Prediction History", href: "/dashboard/history", icon: History },
   { label: "Learning Recommendations", href: "/dashboard/learning", icon: BookOpen },
   { label: "My Profile", href: "/dashboard/profile", icon: User },
@@ -141,13 +142,10 @@ export function DashboardShell({
   const renderNavContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-16 items-center gap-2.5 border-b border-[#E3E7E1] px-5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#16856B] text-xs font-semibold text-white">
-            E
-          </span>
-          <span className="text-sm font-semibold tracking-tight text-[#172B3A]">
-            EduMind AI
-          </span>
+        <div className="flex h-16 items-center border-b border-[#E3E7E1] px-5">
+          <Link href="/dashboard" onClick={onNavigate}>
+            <BrandLogo size="sm" />
+          </Link>
         </div>
 
         <nav aria-label="Dashboard navigation" className="space-y-1 p-3">
