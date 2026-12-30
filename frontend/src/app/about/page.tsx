@@ -16,12 +16,11 @@ export default function AboutPage() {
           Transparent academic analytics for students and educators.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[#516270]">
-          EduMind AI pairs a dedicated FastAPI application backend and Neon
-          PostgreSQL database with our Student Performance Predictor to help
-          students estimate their final period grade (G3). This tool studies
-          information about your studies, habits and previous academic
-          performance to estimate your possible final score and turn that
-          signal into structured study habits.
+          EduMind AI pairs your personal academic workspace with our Student
+          Performance Predictor to help you estimate your final period grade
+          (G3). This tool studies information about your studies, habits and
+          previous academic performance to estimate your possible final score
+          and turn that signal into structured study habits.
         </p>
 
         <section
@@ -59,9 +58,9 @@ export default function AboutPage() {
             Privacy &amp; Terms of Use
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#516270]">
-            Account credentials are hashed with bcrypt, API sessions are secured
-            with signed Bearer tokens, and prediction inputs are stored only for
-            your own history tracking. Do not use model estimates as the sole
+            Your account is protected with encrypted passwords and secure
+            sign-in sessions, and your academic details are stored only for
+            your own history tracking. Do not use grade estimates as the sole
             basis for high-stakes academic decisions.
           </p>
         </section>

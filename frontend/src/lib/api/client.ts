@@ -121,12 +121,12 @@ export async function apiRequest<T>(
     }
     if (err instanceof DOMException && err.name === "AbortError") {
       throw new ApiError(
-        "The request timed out. The server may be waking up—please try again.",
+        "This is taking longer than expected. Please try again in a moment.",
         { status: 504, isTimeout: true }
       );
     }
     throw new ApiError(
-      "Unable to reach the EduMind AI backend. Please check your connection and try again.",
+      "We're having trouble loading your information. Please try again shortly.",
       { status: 0, isNetworkError: true }
     );
   } finally {

@@ -34,7 +34,7 @@ const FEATURES = [
   {
     title: "Prediction History",
     description:
-      "Every prediction is persisted to PostgreSQL so you can review past runs, timestamps, and model versions over the term.",
+      "Every prediction is saved to your account so you can review past estimates and progress over the term.",
     icon: History,
   },
   {
@@ -123,10 +123,10 @@ export default function HomePage() {
                 <div className="flex items-center justify-between border-b border-[#E3E7E1] pb-3">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-wider text-[#516270]">
-                      Estimation Contract
+                      Performance Overview
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-[#172B3A]">
-                      UCI Grade Scale (G3: 0–20)
+                      Final Grade Scale (0–20)
                     </p>
                   </div>
                   <span className="rounded-full border border-[#CDE4DC] bg-[#E6F2EE] px-2.5 py-0.5 text-xs font-medium text-[#16856B]">
@@ -136,27 +136,27 @@ export default function HomePage() {
 
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex items-center justify-between rounded-lg border border-[#E3E7E1] bg-white px-3.5 py-2.5">
-                    <dt className="text-[#516270]">Input Schema</dt>
+                    <dt className="text-[#516270]">Information Used</dt>
                     <dd className="font-medium text-[#172B3A]">
-                      32 validated features
+                      32 academic &amp; study factors
                     </dd>
                   </div>
                   <div className="flex items-center justify-between rounded-lg border border-[#E3E7E1] bg-white px-3.5 py-2.5">
-                    <dt className="text-[#516270]">Prediction Scenario</dt>
+                    <dt className="text-[#516270]">When to Use</dt>
                     <dd className="font-medium text-[#172B3A]">
                       After G1 &amp; G2 periods
                     </dd>
                   </div>
                   <div className="flex items-center justify-between rounded-lg border border-[#E3E7E1] bg-white px-3.5 py-2.5">
-                    <dt className="text-[#516270]">Prediction Target</dt>
+                    <dt className="text-[#516270]">Estimated Result</dt>
                     <dd className="font-medium text-[#172B3A]">
                       Estimated Final Grade (G3)
                     </dd>
                   </div>
                   <div className="flex items-center justify-between rounded-lg border border-[#E3E7E1] bg-white px-3.5 py-2.5">
-                    <dt className="text-[#516270]">Guidance Layer</dt>
+                    <dt className="text-[#516270]">Study Guidance</dt>
                     <dd className="font-medium text-[#172B3A]">
-                      Rule-based study actions
+                      Clear study action steps
                     </dd>
                   </div>
                 </dl>
@@ -175,8 +175,8 @@ export default function HomePage() {
               Built for clarity over noise
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#516270] sm:text-base">
-              Every screen connects directly to the EduMind AI backend and
-              persisted student records—no synthetic metrics or hidden assumptions.
+              Every insight is based on your own academic records—no invented
+              numbers or hidden assumptions.
             </p>
           </div>
 

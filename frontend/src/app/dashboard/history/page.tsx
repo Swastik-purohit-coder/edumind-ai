@@ -230,21 +230,21 @@ export default function PredictionHistoryPage() {
                 </div>
                 <dl className="mt-3 grid gap-3 text-xs sm:grid-cols-3">
                   <div>
-                    <dt className="text-[#516270]">Record ID</dt>
+                    <dt className="text-[#516270]">Reference</dt>
                     <dd className="mt-0.5 font-mono text-[#172B3A]">
                       {selectedRecord.id}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#516270]">Message</dt>
+                    <dt className="text-[#516270]">Summary</dt>
                     <dd className="mt-0.5 text-[#172B3A]">
                       {selectedRecord.message ?? "—"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#516270]">Created At</dt>
+                    <dt className="text-[#516270]">Saved On</dt>
                     <dd className="mt-0.5 text-[#172B3A]">
-                      {new Date(selectedRecord.created_at).toISOString()}
+                      {new Date(selectedRecord.created_at).toLocaleString()}
                     </dd>
                   </div>
                 </dl>

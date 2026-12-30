@@ -9,8 +9,8 @@ const FEATURE_GROUPS = [
     body: "Structured 5-step intake covering basic demographics, family background, academic support, lifestyle indicators, and G1/G2 grades with Zod validation.",
   },
   {
-    heading: "Server-Validated ML Inference",
-    body: "Requests are authenticated by the backend and processed by our Student Performance Predictor—never directly from the browser.",
+    heading: "Reliable Grade Estimation",
+    body: "Your academic details are securely checked and evaluated by our Student Performance Predictor to give you an honest final-grade estimate.",
   },
   {
     heading: "Persisted Prediction History",
