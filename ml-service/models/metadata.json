@@ -1,0 +1,52 @@
+{
+    "project": "EduMind AI",
+    "dataset": "UCI Student Performance - student-mat.csv",
+    "dataset_records": 395,
+    "target": "G3",
+    "prediction_scenario": "After second grading period",
+    "input_features": [
+        "school",
+        "sex",
+        "age",
+        "address",
+        "famsize",
+        "Pstatus",
+        "Medu",
+        "Fedu",
+        "Mjob",
+        "Fjob",
+        "reason",
+        "guardian",
+        "traveltime",
+        "studytime",
+        "failures",
+        "schoolsup",
+        "famsup",
+        "paid",
+        "activities",
+        "nursery",
+        "higher",
+        "internet",
+        "romantic",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+    ],
+    "best_model": "Random Forest",
+    "evaluation": {
+        "mae": 1.1861429142171858,
+        "rmse": 1.9798631561836821,
+        "r2": 0.8088344754357973
+    },
+    "versions": {
+        "scikit_learn": "1.6.1",
+        "xgboost": "3.4.1",
+        "pytorch": "2.14.1+cpu"
+    }
+}

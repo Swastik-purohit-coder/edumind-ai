@@ -1,0 +1,8 @@
+# Exact Google Colab model-training environment versions (from models/metadata.json)
+# Use this file to reproduce the training environment, not as a Windows inference fix.
+scikit-learn==1.6.1
+xgboost==3.4.1
+torch==2.14.1+cpu
+pandas
+numpy
+joblib
