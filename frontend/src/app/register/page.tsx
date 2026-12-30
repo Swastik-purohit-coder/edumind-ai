@@ -27,9 +27,6 @@ export default function RegisterPage() {
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: {
-      role: "student",
-    },
   });
 
   const onSubmit = async (values: RegisterFormValues) => {
@@ -40,7 +37,7 @@ export default function RegisterPage() {
         full_name: values.full_name,
         email: values.email,
         password: values.password,
-        role: values.role,
+        role: "student",
       });
       setSuccessMessage("Account created successfully. Redirecting to sign in...");
       setTimeout(() => {
@@ -66,11 +63,11 @@ export default function RegisterPage() {
               Get started
             </p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#172B3A]">
-              Create your EduMind AI account
+              Create your student account
             </h1>
             <p className="mt-1.5 text-sm text-[#516270]">
-              Set up your account to generate grade predictions and track your
-              progress.
+              EduMind AI currently supports student accounts. Sign up to
+              generate grade estimates and track your academic progress.
             </p>
           </div>
 
@@ -127,28 +124,6 @@ export default function RegisterPage() {
               {errors.email ? (
                 <p className="mt-1 text-xs text-[#B91C1C]">
                   {errors.email.message}
-                </p>
-              ) : null}
-            </div>
-
-            <div>
-              <label
-                htmlFor="role"
-                className="block text-sm font-medium text-[#172B3A]"
-              >
-                Account role
-              </label>
-              <select
-                id="role"
-                {...register("role")}
-                className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
-              >
-                <option value="student">Student</option>
-                <option value="educator">Educator</option>
-              </select>
-              {errors.role ? (
-                <p className="mt-1 text-xs text-[#B91C1C]">
-                  {errors.role.message}
                 </p>
               ) : null}
             </div>

@@ -134,6 +134,18 @@ class AuthEndpointTests(unittest.TestCase):
         self.assertEqual(me_resp.status_code, 200)
         self.assertEqual(me_resp.json()["full_name"], "Ada Lovelace")
 
+    def test_educator_registration_is_rejected(self) -> None:
+        resp = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "teacher@example.com",
+                "full_name": "Alan Turing",
+                "password": "SecurePassword123",
+                "role": "educator",
+            },
+        )
+        self.assertEqual(resp.status_code, 422)
+
     def test_me_requires_valid_token(self) -> None:
         unauth = self.client.get("/api/v1/auth/me")
         self.assertEqual(unauth.status_code, 401)

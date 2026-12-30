@@ -106,6 +106,42 @@ export function DashboardShell({
     return null;
   }
 
+  if (user.role === "educator") {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F9F6] p-4">
+        <div className="w-full max-w-md rounded-xl border border-[#E3E7E1] bg-white p-6 text-center sm:p-8">
+          <BrandLogo size="sm" className="justify-center" />
+          <h1 className="mt-4 text-lg font-semibold text-[#172B3A]">
+            Educator accounts are not yet supported
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#516270]">
+            Signed in as <span className="font-medium text-[#172B3A]">{user.email}</span>{" "}
+            (role: educator). EduMind AI currently supports student accounts
+            only, and cohort/educator workflows are not yet available.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                router.push("/login");
+              }}
+              className="rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
+            >
+              Sign out
+            </button>
+            <Link
+              href="/"
+              className="rounded-md border border-[#E3E7E1] bg-white px-4 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F1F4EF]"
+            >
+              Return home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F8F9F6] p-4">

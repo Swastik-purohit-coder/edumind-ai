@@ -20,7 +20,7 @@ export interface UserRegisterRequest {
   email: string;
   full_name: string;
   password: string;
-  role: "student" | "educator";
+  role: "student";
 }
 
 export interface UserLoginRequest {

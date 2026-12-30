@@ -18,7 +18,6 @@ export const registerSchema = z
       .min(8, "Password must be at least 8 characters.")
       .max(128, "Password must be 128 characters or fewer."),
     confirm_password: z.string().min(1, "Please confirm your password."),
-    role: z.enum(["student", "educator"]),
   })
   .refine((data) => data.password === data.confirm_password, {
     message: "Passwords do not match.",
