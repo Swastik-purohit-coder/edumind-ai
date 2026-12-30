@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Version control & environment files
+.git/
+.gitignore
+.env
+.env.*
+
+# Tests, notebooks, raw/processed datasets, and training-only pins
+tests/
+notebooks/
+data/
+.ipynb_checkpoints/
+requirements-training.txt
+
+# IDE and OS temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
