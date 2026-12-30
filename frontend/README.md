@@ -50,6 +50,7 @@ npm run build
 1. Set **Root Directory** to `frontend` in Vercel.
 2. Add Environment Variable:
    - `NEXT_PUBLIC_API_URL=https://edumind-ai-backend-fckd.onrender.com`
-3. Update `CORS_ORIGINS` on the Render FastAPI backend (`edumind-ai-backend-fckd`) to include your production Vercel domain (comma-separated):
-   - e.g. `CORS_ORIGINS=http://localhost:3000,https://your-vercel-app.vercel.app`
+3. Update `FRONTEND_ORIGINS` on the Render FastAPI backend (`edumind-ai-backend-fckd`) to include the production Vercel domain (comma-separated):
+   - `FRONTEND_ORIGINS=https://edumind-ai-psi.vercel.app,http://localhost:3000`
+   - Optional for Vercel preview deployments: `CORS_ORIGIN_REGEX=^https://edumind-ai-.*\.vercel\.app$`
 4. Do **not** put secrets in `NEXT_PUBLIC_*` variables.
