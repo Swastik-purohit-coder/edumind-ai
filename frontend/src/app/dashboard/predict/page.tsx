@@ -8,14 +8,14 @@ export default function PredictPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div className="border-b border-[#E3E7E1] pb-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#16856B]">
+        <div className="border-b border-[#EAE7DE]/12/80 pb-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C5A46D]">
             Performance Estimation
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#172B3A]">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
             Predict Final Grade (G3)
           </h1>
-          <p className="mt-1 text-sm text-[#516270]">
+          <p className="mt-1 text-sm text-[#A4B0AA]">
             This tool studies information about your studies, habits and
             previous academic performance to estimate your possible final score.
           </p>

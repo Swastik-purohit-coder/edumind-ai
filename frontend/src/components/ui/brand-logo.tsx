@@ -29,7 +29,7 @@ export function BrandLogo({
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
-        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#172B3A] ring-1 ring-black/10 dark:ring-white/15 ${SIZE_CLASSES[size]}`}
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0C1324] ring-1 ring-white/15 ${SIZE_CLASSES[size]}`}
       >
         <Image
           src={BRAND_LOGO_SRC}
@@ -41,9 +41,7 @@ export function BrandLogo({
         />
       </span>
       {showWordmark ? (
-        <span className={`text-[#172B3A] ${TEXT_CLASSES[size]}`}>
-          EduMind AI
-        </span>
+        <span className={`text-white ${TEXT_CLASSES[size]}`}>EduMind AI</span>
       ) : null}
     </span>
   );

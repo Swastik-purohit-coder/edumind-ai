@@ -56,19 +56,19 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9F6]">
+    <div className="flex min-h-screen flex-col bg-transparent text-slate-100">
       <PublicNavbar />
 
       <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
-        <div className="w-full max-w-md rounded-xl border border-[#E3E7E1] bg-white p-6 sm:p-8">
+        <div className="w-full max-w-md rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6 sm:p-8">
           <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#16856B]">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C5A46D]">
               Welcome back
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#172B3A]">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
               Sign in to EduMind AI
             </h1>
-            <p className="mt-1.5 text-sm text-[#516270]">
+            <p className="mt-1.5 text-sm text-[#A4B0AA]">
               Access your academic predictions, history, and learning guidance.
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-[#172B3A]"
+                className="block text-sm font-medium text-[#EAE7DE]"
               >
                 Email address
               </label>
@@ -92,11 +92,11 @@ export default function LoginPage() {
                 type="email"
                 autoComplete="email"
                 {...register("email")}
-                className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] placeholder:text-[#516270]/60 focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                className="mt-1.5 w-full rounded-lg border border-[#EAE7DE]/18 bg-[#111A18] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                 placeholder="you@university.edu"
               />
               {errors.email ? (
-                <p className="mt-1 text-xs text-[#B91C1C]">
+                <p className="mt-1 text-xs text-red-400">
                   {errors.email.message}
                 </p>
               ) : null}
@@ -105,7 +105,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-[#172B3A]"
+                className="block text-sm font-medium text-[#EAE7DE]"
               >
                 Password
               </label>
@@ -115,14 +115,14 @@ export default function LoginPage() {
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   {...register("password")}
-                  className="w-full rounded-md border border-[#E3E7E1] bg-white py-2 pl-3.5 pr-10 text-sm text-[#172B3A] placeholder:text-[#516270]/60 focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                  className="w-full rounded-lg border border-[#EAE7DE]/18 bg-[#111A18] py-2 pl-3.5 pr-10 text-sm text-white placeholder:text-slate-500 focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                   placeholder="Enter your password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[#516270] hover:text-[#172B3A]"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[#A4B0AA] hover:text-white"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -132,7 +132,7 @@ export default function LoginPage() {
                 </button>
               </div>
               {errors.password ? (
-                <p className="mt-1 text-xs text-[#B91C1C]">
+                <p className="mt-1 text-xs text-red-400">
                   {errors.password.message}
                 </p>
               ) : null}
@@ -141,7 +141,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#16856B] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#116B56] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#8BA99A] px-4 py-2.5 text-sm font-semibold text-[#060A14] transition-colors hover:bg-[#D4B580] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -154,11 +154,11 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#516270]">
+          <p className="mt-6 text-center text-sm text-[#A4B0AA]">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"
-              className="font-medium text-[#16856B] hover:underline"
+              className="font-medium text-[#C5A46D] hover:underline"
             >
               Create one
             </Link>

@@ -1,21 +1,21 @@
 import React from "react";
-import Link from "next/link";
 import { PublicNavbar } from "@/components/layout/public-navbar";
 import { PublicFooter } from "@/components/layout/public-footer";
+import { AnimatedActionLink } from "@/components/ui/animated-button";
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9F6]">
+    <div className="flex min-h-screen flex-col bg-transparent text-slate-100">
       <PublicNavbar />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#16856B]">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C5A46D]">
           About EduMind AI
         </p>
-        <h1 className="mt-2 font-[family-name:var(--font-serif)] text-3xl text-[#172B3A] sm:text-4xl">
-          Transparent academic analytics for students and educators.
+        <h1 className="mt-2 font-[family-name:var(--font-serif)] text-3xl text-white sm:text-4xl">
+          Transparent academic analytics for students.
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#516270]">
+        <p className="mt-4 text-base leading-relaxed text-[#EAE7DE]/85">
           EduMind AI pairs your personal academic workspace with our Student
           Performance Predictor to help you estimate your final period grade
           (G3). This tool studies information about your studies, habits and
@@ -25,12 +25,12 @@ export default function AboutPage() {
 
         <section
           id="model-transparency"
-          className="mt-10 rounded-xl border border-[#E3E7E1] bg-white p-6"
+          className="mt-10 rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6"
         >
-          <h2 className="text-lg font-semibold text-[#172B3A]">
+          <h2 className="text-lg font-semibold text-white">
             Model Scope &amp; Limitations
           </h2>
-          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#516270]">
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#A4B0AA]">
             <li>
               • Dataset: UCI Student Performance (`student-mat.csv`, Portuguese
               secondary-school records).
@@ -45,19 +45,19 @@ export default function AboutPage() {
             </li>
             <li>
               • Required Inputs: All 32 UCI features—including prior period
-              grades G1 and G2—are validated before inference.
+              grades G1 and G2—are validated before estimation.
             </li>
           </ul>
         </section>
 
         <section
           id="terms"
-          className="mt-6 rounded-xl border border-[#E3E7E1] bg-white p-6"
+          className="mt-6 rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6"
         >
-          <h2 className="text-lg font-semibold text-[#172B3A]">
+          <h2 className="text-lg font-semibold text-white">
             Privacy &amp; Terms of Use
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#516270]">
+          <p className="mt-2 text-sm leading-relaxed text-[#A4B0AA]">
             Your account is protected with encrypted passwords and secure
             sign-in sessions, and your academic details are stored only for
             your own history tracking. Do not use grade estimates as the sole
@@ -66,12 +66,9 @@ export default function AboutPage() {
         </section>
 
         <div className="mt-8">
-          <Link
-            href="/register"
-            className="inline-flex items-center rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white hover:bg-[#116B56]"
-          >
+          <AnimatedActionLink href="/register">
             Create an account
-          </Link>
+          </AnimatedActionLink>
         </div>
       </main>
 

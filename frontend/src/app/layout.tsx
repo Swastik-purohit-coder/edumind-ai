@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/features/auth/auth-context";
+import { GlobalWaveGrid } from "@/components/layout/global-wave-grid";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,8 +35,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
-      <body className="min-h-screen bg-[#F8F9F6] text-[#172B3A] antialiased">
-        <AuthProvider>{children}</AuthProvider>
+      <body className="min-h-screen bg-[#111A18] text-[#EAE7DE] antialiased">
+        <GlobalWaveGrid />
+        <div className="relative z-10 min-h-screen">
+          <AuthProvider>{children}</AuthProvider>
+        </div>
       </body>
     </html>
   );

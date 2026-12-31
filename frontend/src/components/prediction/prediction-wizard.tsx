@@ -4,8 +4,11 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { StatusBanner } from "@/components/ui/status-banner";
+import { PopButton } from "@/components/ui/pop-button";
+import { GenerateButton } from "@/components/ui/generate-button";
+import { KineticTextLoader } from "@/components/ui/kinetic-text-loader";
 import { ApiError } from "@/lib/api/client";
 import { submitPrediction } from "@/lib/api/predictions";
 import {
@@ -79,7 +82,7 @@ const STEPS: {
 ];
 
 const inputClass =
-  "mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20";
+  "mt-1.5 w-full rounded-lg border border-[#EAE7DE]/18 bg-[#111A18] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20";
 
 export function PredictionWizard() {
   const router = useRouter();
@@ -150,19 +153,19 @@ export function PredictionWizard() {
                   disabled={idx > stepIndex}
                   className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
                     isCurrent
-                      ? "border-[#16856B] bg-[#E6F2EE] font-semibold text-[#16856B]"
+                      ? "border-[#C5A46D]/50 bg-[#C5A46D]/15 font-semibold text-[#C5A46D]"
                       : isCompleted
-                        ? "border-[#CDE4DC] bg-white font-medium text-[#172B3A] hover:bg-[#F1F4EF]"
-                        : "border-[#E3E7E1] bg-white/60 text-[#516270]"
+                        ? "border-[#EAE7DE]/18 bg-[#202C28] font-medium text-[#EAE7DE] hover:border-slate-600"
+                        : "border-[#EAE7DE]/12 bg-[#202C28]/50 text-slate-500"
                   }`}
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] ${
                       isCurrent
-                        ? "bg-[#16856B] text-white"
+                        ? "bg-[#C5A46D] text-[#111A18]"
                         : isCompleted
-                          ? "bg-[#16856B]/15 text-[#16856B]"
-                          : "bg-[#F1F4EF] text-[#516270]"
+                          ? "bg-[#8BA99A]/20 text-[#8BA99A]"
+                          : "bg-slate-800 text-slate-500"
                     }`}
                   >
                     {isCompleted ? <Check className="h-3 w-3" /> : idx + 1}
@@ -185,17 +188,17 @@ export function PredictionWizard() {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="rounded-xl border border-[#E3E7E1] bg-white p-6 sm:p-8"
+        className="rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6 sm:p-8"
         noValidate
       >
-        <div className="border-b border-[#E3E7E1] pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#16856B]">
+        <div className="border-b border-[#EAE7DE]/12 pb-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C5A46D]">
             Step {stepIndex + 1} of {STEPS.length}
           </p>
-          <h2 className="mt-1 text-lg font-semibold text-[#172B3A]">
+          <h2 className="mt-1 text-lg font-semibold text-white">
             {currentStep.title}
           </h2>
-          <p className="mt-1 text-sm text-[#516270]">{currentStep.subtitle}</p>
+          <p className="mt-1 text-sm text-[#A4B0AA]">{currentStep.subtitle}</p>
         </div>
 
         <div className="mt-6">
@@ -203,7 +206,7 @@ export function PredictionWizard() {
           {stepIndex === 0 ? (
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="school" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="school" className="block text-sm font-medium text-[#EAE7DE]">
                   School
                 </label>
                 <select id="school" {...register("school")} defaultValue="" className={inputClass}>
@@ -211,11 +214,11 @@ export function PredictionWizard() {
                   <option value="GP">Gabriel Pereira (GP)</option>
                   <option value="MS">Mousinho da Silveira (MS)</option>
                 </select>
-                {errors.school ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.school.message}</p> : null}
+                {errors.school ? <p className="mt-1 text-xs text-red-400">{errors.school.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="sex" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="sex" className="block text-sm font-medium text-[#EAE7DE]">
                   Gender
                 </label>
                 <select id="sex" {...register("sex")} defaultValue="" className={inputClass}>
@@ -223,11 +226,11 @@ export function PredictionWizard() {
                   <option value="F">Female (F)</option>
                   <option value="M">Male (M)</option>
                 </select>
-                {errors.sex ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.sex.message}</p> : null}
+                {errors.sex ? <p className="mt-1 text-xs text-red-400">{errors.sex.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="age" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="age" className="block text-sm font-medium text-[#EAE7DE]">
                   Age (15–22)
                 </label>
                 <input
@@ -239,11 +242,11 @@ export function PredictionWizard() {
                   className={inputClass}
                   placeholder="e.g. 17"
                 />
-                {errors.age ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.age.message}</p> : null}
+                {errors.age ? <p className="mt-1 text-xs text-red-400">{errors.age.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="address" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="address" className="block text-sm font-medium text-[#EAE7DE]">
                   Home Address Type
                 </label>
                 <select id="address" {...register("address")} defaultValue="" className={inputClass}>
@@ -251,11 +254,11 @@ export function PredictionWizard() {
                   <option value="U">Urban (U)</option>
                   <option value="R">Rural (R)</option>
                 </select>
-                {errors.address ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.address.message}</p> : null}
+                {errors.address ? <p className="mt-1 text-xs text-red-400">{errors.address.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="famsize" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="famsize" className="block text-sm font-medium text-[#EAE7DE]">
                   Family Size
                 </label>
                 <select id="famsize" {...register("famsize")} defaultValue="" className={inputClass}>
@@ -263,11 +266,11 @@ export function PredictionWizard() {
                   <option value="LE3">3 or fewer (LE3)</option>
                   <option value="GT3">Greater than 3 (GT3)</option>
                 </select>
-                {errors.famsize ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.famsize.message}</p> : null}
+                {errors.famsize ? <p className="mt-1 text-xs text-red-400">{errors.famsize.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="Pstatus" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="Pstatus" className="block text-sm font-medium text-[#EAE7DE]">
                   Parent Cohabitation Status
                 </label>
                 <select id="Pstatus" {...register("Pstatus")} defaultValue="" className={inputClass}>
@@ -275,7 +278,7 @@ export function PredictionWizard() {
                   <option value="T">Living together (T)</option>
                   <option value="A">Living apart (A)</option>
                 </select>
-                {errors.Pstatus ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.Pstatus.message}</p> : null}
+                {errors.Pstatus ? <p className="mt-1 text-xs text-red-400">{errors.Pstatus.message}</p> : null}
               </div>
             </div>
           ) : null}
@@ -284,7 +287,7 @@ export function PredictionWizard() {
           {stepIndex === 1 ? (
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="Medu" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="Medu" className="block text-sm font-medium text-[#EAE7DE]">
                   Mother&apos;s Education
                 </label>
                 <select id="Medu" {...register("Medu")} defaultValue="" className={inputClass}>
@@ -295,11 +298,11 @@ export function PredictionWizard() {
                   <option value="3">3 — Secondary education</option>
                   <option value="4">4 — Higher education</option>
                 </select>
-                {errors.Medu ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.Medu.message}</p> : null}
+                {errors.Medu ? <p className="mt-1 text-xs text-red-400">{errors.Medu.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="Fedu" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="Fedu" className="block text-sm font-medium text-[#EAE7DE]">
                   Father&apos;s Education
                 </label>
                 <select id="Fedu" {...register("Fedu")} defaultValue="" className={inputClass}>
@@ -310,11 +313,11 @@ export function PredictionWizard() {
                   <option value="3">3 — Secondary education</option>
                   <option value="4">4 — Higher education</option>
                 </select>
-                {errors.Fedu ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.Fedu.message}</p> : null}
+                {errors.Fedu ? <p className="mt-1 text-xs text-red-400">{errors.Fedu.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="Mjob" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="Mjob" className="block text-sm font-medium text-[#EAE7DE]">
                   Mother&apos;s Occupation
                 </label>
                 <select id="Mjob" {...register("Mjob")} defaultValue="" className={inputClass}>
@@ -325,11 +328,11 @@ export function PredictionWizard() {
                   <option value="at_home">At home</option>
                   <option value="other">Other</option>
                 </select>
-                {errors.Mjob ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.Mjob.message}</p> : null}
+                {errors.Mjob ? <p className="mt-1 text-xs text-red-400">{errors.Mjob.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="Fjob" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="Fjob" className="block text-sm font-medium text-[#EAE7DE]">
                   Father&apos;s Occupation
                 </label>
                 <select id="Fjob" {...register("Fjob")} defaultValue="" className={inputClass}>
@@ -340,11 +343,11 @@ export function PredictionWizard() {
                   <option value="at_home">At home</option>
                   <option value="other">Other</option>
                 </select>
-                {errors.Fjob ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.Fjob.message}</p> : null}
+                {errors.Fjob ? <p className="mt-1 text-xs text-red-400">{errors.Fjob.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="guardian" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="guardian" className="block text-sm font-medium text-[#EAE7DE]">
                   Primary Guardian
                 </label>
                 <select id="guardian" {...register("guardian")} defaultValue="" className={inputClass}>
@@ -353,7 +356,7 @@ export function PredictionWizard() {
                   <option value="father">Father</option>
                   <option value="other">Other</option>
                 </select>
-                {errors.guardian ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.guardian.message}</p> : null}
+                {errors.guardian ? <p className="mt-1 text-xs text-red-400">{errors.guardian.message}</p> : null}
               </div>
             </div>
           ) : null}
@@ -362,7 +365,7 @@ export function PredictionWizard() {
           {stepIndex === 2 ? (
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="reason" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="reason" className="block text-sm font-medium text-[#EAE7DE]">
                   Reason for Choosing School
                 </label>
                 <select id="reason" {...register("reason")} defaultValue="" className={inputClass}>
@@ -372,11 +375,11 @@ export function PredictionWizard() {
                   <option value="course">Course preference</option>
                   <option value="other">Other</option>
                 </select>
-                {errors.reason ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.reason.message}</p> : null}
+                {errors.reason ? <p className="mt-1 text-xs text-red-400">{errors.reason.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="traveltime" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="traveltime" className="block text-sm font-medium text-[#EAE7DE]">
                   Home-to-School Travel Time
                 </label>
                 <select id="traveltime" {...register("traveltime")} defaultValue="" className={inputClass}>
@@ -386,11 +389,11 @@ export function PredictionWizard() {
                   <option value="3">3 — 30 minutes to 1 hour</option>
                   <option value="4">4 — Over 1 hour</option>
                 </select>
-                {errors.traveltime ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.traveltime.message}</p> : null}
+                {errors.traveltime ? <p className="mt-1 text-xs text-red-400">{errors.traveltime.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="studytime" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="studytime" className="block text-sm font-medium text-[#EAE7DE]">
                   Weekly Study Time
                 </label>
                 <select id="studytime" {...register("studytime")} defaultValue="" className={inputClass}>
@@ -400,11 +403,11 @@ export function PredictionWizard() {
                   <option value="3">3 — 5 to 10 hours</option>
                   <option value="4">4 — More than 10 hours</option>
                 </select>
-                {errors.studytime ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.studytime.message}</p> : null}
+                {errors.studytime ? <p className="mt-1 text-xs text-red-400">{errors.studytime.message}</p> : null}
               </div>
 
               <div>
-                <label htmlFor="failures" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="failures" className="block text-sm font-medium text-[#EAE7DE]">
                   Past Class Failures (0–3)
                 </label>
                 <select id="failures" {...register("failures")} defaultValue="" className={inputClass}>
@@ -414,7 +417,7 @@ export function PredictionWizard() {
                   <option value="2">2</option>
                   <option value="3">3</option>
                 </select>
-                {errors.failures ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.failures.message}</p> : null}
+                {errors.failures ? <p className="mt-1 text-xs text-red-400">{errors.failures.message}</p> : null}
               </div>
 
               {(
@@ -426,7 +429,7 @@ export function PredictionWizard() {
                 ] as const
               ).map(([field, label]) => (
                 <div key={field}>
-                  <label htmlFor={field} className="block text-sm font-medium text-[#172B3A]">
+                  <label htmlFor={field} className="block text-sm font-medium text-[#EAE7DE]">
                     {label}
                   </label>
                   <select id={field} {...register(field)} defaultValue="" className={inputClass}>
@@ -435,7 +438,7 @@ export function PredictionWizard() {
                     <option value="no">No</option>
                   </select>
                   {errors[field] ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors[field]?.message}</p>
+                    <p className="mt-1 text-xs text-red-400">{errors[field]?.message}</p>
                   ) : null}
                 </div>
               ))}
@@ -454,7 +457,7 @@ export function PredictionWizard() {
                 ] as const
               ).map(([field, label]) => (
                 <div key={field}>
-                  <label htmlFor={field} className="block text-sm font-medium text-[#172B3A]">
+                  <label htmlFor={field} className="block text-sm font-medium text-[#EAE7DE]">
                     {label}
                   </label>
                   <select id={field} {...register(field)} defaultValue="" className={inputClass}>
@@ -463,7 +466,7 @@ export function PredictionWizard() {
                     <option value="no">No</option>
                   </select>
                   {errors[field] ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors[field]?.message}</p>
+                    <p className="mt-1 text-xs text-red-400">{errors[field]?.message}</p>
                   ) : null}
                 </div>
               ))}
@@ -479,7 +482,7 @@ export function PredictionWizard() {
                 ] as const
               ).map(([field, label]) => (
                 <div key={field}>
-                  <label htmlFor={field} className="block text-sm font-medium text-[#172B3A]">
+                  <label htmlFor={field} className="block text-sm font-medium text-[#EAE7DE]">
                     {label}
                   </label>
                   <select id={field} {...register(field)} defaultValue="" className={inputClass}>
@@ -491,13 +494,13 @@ export function PredictionWizard() {
                     <option value="5">5 — Very high / excellent</option>
                   </select>
                   {errors[field] ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">{errors[field]?.message}</p>
+                    <p className="mt-1 text-xs text-red-400">{errors[field]?.message}</p>
                   ) : null}
                 </div>
               ))}
 
               <div>
-                <label htmlFor="absences" className="block text-sm font-medium text-[#172B3A]">
+                <label htmlFor="absences" className="block text-sm font-medium text-[#EAE7DE]">
                   Number of School Absences
                 </label>
                 <input
@@ -509,7 +512,7 @@ export function PredictionWizard() {
                   placeholder="e.g. 4"
                 />
                 {errors.absences ? (
-                  <p className="mt-1 text-xs text-[#B91C1C]">{errors.absences.message}</p>
+                  <p className="mt-1 text-xs text-red-400">{errors.absences.message}</p>
                 ) : null}
               </div>
             </div>
@@ -518,13 +521,13 @@ export function PredictionWizard() {
           {/* Step 5: Academic Grades */}
           {stepIndex === 4 ? (
             <div className="space-y-4">
-              <p className="text-sm text-[#516270]">
+              <p className="text-sm text-[#A4B0AA]">
                 Enter your actual grades on the 0–20 UCI scale. Do not estimate or
                 fabricate prior grades.
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="G1" className="block text-sm font-medium text-[#172B3A]">
+                  <label htmlFor="G1" className="block text-sm font-medium text-[#EAE7DE]">
                     First Period Grade (G1, 0–20)
                   </label>
                   <input
@@ -536,11 +539,11 @@ export function PredictionWizard() {
                     className={inputClass}
                     placeholder="0 to 20"
                   />
-                  {errors.G1 ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.G1.message}</p> : null}
+                  {errors.G1 ? <p className="mt-1 text-xs text-red-400">{errors.G1.message}</p> : null}
                 </div>
 
                 <div>
-                  <label htmlFor="G2" className="block text-sm font-medium text-[#172B3A]">
+                  <label htmlFor="G2" className="block text-sm font-medium text-[#EAE7DE]">
                     Second Period Grade (G2, 0–20)
                   </label>
                   <input
@@ -552,7 +555,7 @@ export function PredictionWizard() {
                     className={inputClass}
                     placeholder="0 to 20"
                   />
-                  {errors.G2 ? <p className="mt-1 text-xs text-[#B91C1C]">{errors.G2.message}</p> : null}
+                  {errors.G2 ? <p className="mt-1 text-xs text-red-400">{errors.G2.message}</p> : null}
                 </div>
               </div>
             </div>
@@ -561,16 +564,16 @@ export function PredictionWizard() {
           {/* Step 6: Review & Submit */}
           {stepIndex === 5 ? (
             <div className="space-y-5">
-              <p className="text-sm text-[#516270]">
+              <p className="text-sm text-[#A4B0AA]">
                 Review your 32 inputs below. Submitting sends your details to
                 our Student Performance Predictor and saves the estimate to your
                 history.
               </p>
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] p-4 text-xs sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#EAE7DE]/12 bg-[#111A18] p-4 text-xs sm:grid-cols-4">
                 {Object.entries(valuesSnapshot).map(([key, value]) => (
-                  <div key={key} className="rounded bg-white px-2.5 py-2 border border-[#E3E7E1]">
-                    <span className="block font-medium text-[#516270]">{key}</span>
-                    <span className="mt-0.5 block font-semibold text-[#172B3A]">
+                  <div key={key} className="rounded border border-[#EAE7DE]/12 bg-[#202C28] px-2.5 py-2">
+                    <span className="block font-medium text-[#A4B0AA]">{key}</span>
+                    <span className="mt-0.5 block font-semibold text-white">
                       {String(value)}
                     </span>
                   </div>
@@ -580,42 +583,41 @@ export function PredictionWizard() {
           ) : null}
         </div>
 
+        {isSubmitting ? (
+          <div className="mt-6 flex items-center justify-center rounded-lg border border-[#C5A46D]/30 bg-[#111A18] px-4 py-4">
+            <KineticTextLoader size="sm" text="Preparing your prediction" />
+          </div>
+        ) : null}
+
         {/* Navigation Controls */}
-        <div className="mt-8 flex items-center justify-between border-t border-[#E3E7E1] pt-5">
-          <button
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE7DE]/12 pt-5">
+          <PopButton
             type="button"
+            variant="secondary"
             onClick={handleBack}
             disabled={stepIndex === 0 || isSubmitting}
-            className="inline-flex items-center gap-2 rounded-md border border-[#E3E7E1] bg-white px-4 py-2 text-sm font-medium text-[#172B3A] transition-colors hover:bg-[#F1F4EF] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
-          </button>
+          </PopButton>
 
           {stepIndex < STEPS.length - 1 ? (
-            <button
+            <PopButton
               type="button"
+              variant="primary"
               onClick={() => void handleNext()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#16856B] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56]"
             >
               Next
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </PopButton>
           ) : (
-            <button
+            <GenerateButton
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 rounded-md bg-[#16856B] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Running prediction...
-                </>
-              ) : (
-                "Submit & Predict G3"
-              )}
-            </button>
+              isGenerating={isSubmitting}
+              label="Submit & Predict G3"
+              generatingLabel="Predicting..."
+            />
           )}
         </div>
       </form>

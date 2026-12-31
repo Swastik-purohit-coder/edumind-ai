@@ -45,48 +45,51 @@ export function PredictionTrendChart({
           data={ordered}
           margin={{ top: 12, right: 16, left: -12, bottom: 4 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="#E3E7E1" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="rgba(232, 228, 220, 0.1)"
+          />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: "#516270" }}
-            axisLine={{ stroke: "#E3E7E1" }}
+            tick={{ fontSize: 12, fill: "#A4B0AA" }}
+            axisLine={{ stroke: "rgba(232, 228, 220, 0.16)" }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 20]}
             ticks={[0, 5, 10, 15, 20]}
-            tick={{ fontSize: 12, fill: "#516270" }}
-            axisLine={{ stroke: "#E3E7E1" }}
+            tick={{ fontSize: 12, fill: "#A4B0AA" }}
+            axisLine={{ stroke: "rgba(232, 228, 220, 0.16)" }}
             tickLine={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#FFFFFF",
-              borderColor: "#E3E7E1",
+              backgroundColor: "#202C28",
+              borderColor: "rgba(232, 228, 220, 0.2)",
               borderRadius: "8px",
               fontSize: "12px",
-              color: "#172B3A",
+              color: "#EAE7DE",
             }}
             formatter={(value: number) => [`${value} / 20`, "Estimated G3"]}
           />
           <ReferenceLine
             y={10}
-            stroke="#B45309"
+            stroke="#C5A46D"
             strokeDasharray="4 4"
             label={{
               value: "Pass (10)",
               position: "insideTopRight",
-              fill: "#B45309",
+              fill: "#C5A46D",
               fontSize: 11,
             }}
           />
           <Line
             type="monotone"
             dataKey="predicted_grade"
-            stroke="#16856B"
-            strokeWidth={2.25}
-            dot={{ r: 4, fill: "#16856B", stroke: "#FFFFFF", strokeWidth: 1.5 }}
-            activeDot={{ r: 6 }}
+            stroke="#8BA99A"
+            strokeWidth={2.5}
+            dot={{ r: 4, fill: "#8BA99A", stroke: "#111A18", strokeWidth: 1.5 }}
+            activeDot={{ r: 6, fill: "#C5A46D" }}
           />
         </LineChart>
       </ResponsiveContainer>

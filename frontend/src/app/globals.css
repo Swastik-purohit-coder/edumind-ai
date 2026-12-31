@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #F8F9F6;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F1F4EF;
-  --color-ink: #172B3A;
-  --color-slate-muted: #516270;
-  --color-emerald-accent: #16856B;
-  --color-emerald-hover: #116B56;
-  --color-sage-soft: #E6F2EE;
-  --color-sage-border: #CDE4DC;
-  --color-border-subtle: #E3E7E1;
-  --color-warning: #B45309;
-  --color-warning-bg: #FEF3C7;
-  --color-danger: #B91C1C;
-  --color-danger-bg: #FEE2E2;
+  --color-background: #111A18;
+  --color-surface: #202C28;
+  --color-surface-elevated: #18221F;
+  --color-ivory: #EAE7DE;
+  --color-ink: #EAE7DE;
+  --color-slate-muted: #A4B0AA;
+  --color-gold: #C5A46D;
+  --color-gold-hover: #D4B580;
+  --color-sage: #8BA99A;
+  --color-terracotta: #B87561;
+  --color-border-subtle: rgba(234, 231, 222, 0.14);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-serif), Georgia, serif;
@@ -22,22 +19,23 @@
 
 @layer base {
   html {
-    background-color: #F8F9F6;
-    color: #172B3A;
+    background-color: #111A18;
+    color: #EAE7DE;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
   }
 
   body {
-    background-color: #F8F9F6;
-    color: #172B3A;
+    background-color: #111A18;
+    color: #EAE7DE;
     min-height: 100vh;
   }
 
   ::selection {
-    background-color: #CDE4DC;
-    color: #172B3A;
+    background-color: rgba(197, 164, 109, 0.28);
+    color: #EAE7DE;
   }
 }
 

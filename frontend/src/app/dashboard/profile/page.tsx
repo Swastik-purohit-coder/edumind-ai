@@ -3,9 +3,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { StatusBanner } from "@/components/ui/status-banner";
+import { PopButton } from "@/components/ui/pop-button";
+import { KineticTextLoader } from "@/components/ui/kinetic-text-loader";
 import { useAuth } from "@/features/auth/auth-context";
 import { ApiError } from "@/lib/api/client";
 import {
@@ -141,28 +143,30 @@ export default function StudentProfilePage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div className="flex flex-col gap-4 border-b border-[#E3E7E1] pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#EAE7DE]/12 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#16856B]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C5A46D]">
               Student Profile
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#172B3A]">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
               My Profile
             </h1>
-            <p className="mt-1 text-sm text-[#516270]">
+            <p className="mt-1 text-sm text-[#A4B0AA]">
               Manage your personal information and academic details in one place.
             </p>
           </div>
 
           {!isLoading && !loadError && !isEditing ? (
-            <button
+            <PopButton
               type="button"
+              variant="primary"
+              size="sm"
               onClick={handleEnterEdit}
-              className="inline-flex items-center gap-2 self-start rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56]"
+              className="self-start"
             >
               <Pencil className="h-4 w-4" />
               Edit Profile
-            </button>
+            </PopButton>
           ) : null}
         </div>
 
@@ -171,44 +175,44 @@ export default function StudentProfilePage() {
         ) : null}
 
         {/* Section A: Personal Information (Always Read-Only) */}
-        <section className="rounded-xl border border-[#E3E7E1] bg-white p-6">
-          <div className="border-b border-[#E3E7E1] pb-4">
-            <h2 className="text-base font-semibold text-[#172B3A]">
+        <section className="rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6">
+          <div className="border-b border-[#EAE7DE]/12 pb-4">
+            <h2 className="text-base font-semibold text-white">
               Personal Information
             </h2>
-            <p className="mt-1 text-xs text-[#516270]">
+            <p className="mt-1 text-xs text-[#A4B0AA]">
               Your personal account information.
             </p>
           </div>
 
           <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="text-xs font-medium text-[#516270]">Full name</dt>
-              <dd className="mt-1 font-medium text-[#172B3A]">
+              <dt className="text-xs font-medium text-[#A4B0AA]">Full name</dt>
+              <dd className="mt-1 font-medium text-white">
                 {user?.full_name || "Not available"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#516270]">
+              <dt className="text-xs font-medium text-[#A4B0AA]">
                 Email address
               </dt>
-              <dd className="mt-1 font-medium text-[#172B3A]">
+              <dd className="mt-1 font-medium text-white">
                 {user?.email || "Not available"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#516270]">
+              <dt className="text-xs font-medium text-[#A4B0AA]">
                 Account type
               </dt>
-              <dd className="mt-1 font-medium text-[#172B3A]">
+              <dd className="mt-1 font-medium text-white">
                 {formatRoleLabel(user?.role)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#516270]">
+              <dt className="text-xs font-medium text-[#A4B0AA]">
                 Member since
               </dt>
-              <dd className="mt-1 font-medium text-[#172B3A]">
+              <dd className="mt-1 font-medium text-white">
                 {user?.created_at
                   ? new Date(user.created_at).toLocaleDateString(undefined, {
                       year: "numeric",
@@ -223,35 +227,38 @@ export default function StudentProfilePage() {
 
         {/* Section B: Academic Information */}
         {isLoading ? (
-          <div className="h-56 animate-pulse rounded-xl border border-[#E3E7E1] bg-white" />
+          <div className="flex h-48 items-center justify-center rounded-xl border border-[#EAE7DE]/12 bg-[#202C28]">
+            <KineticTextLoader size="sm" text="Loading your profile" />
+          </div>
         ) : loadError ? (
           <StatusBanner
             tone="error"
             title="Unable to load academic information"
             message={loadError}
             action={
-              <button
+              <PopButton
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => loadProfile()}
-                className="rounded-md border border-[#E3E7E1] bg-white px-3 py-1.5 text-xs font-medium text-[#172B3A] hover:bg-[#F1F4EF]"
               >
                 Try again
-              </button>
+              </PopButton>
             }
           />
         ) : (
-          <section className="rounded-xl border border-[#E3E7E1] bg-white p-6">
-            <div className="flex flex-col gap-1 border-b border-[#E3E7E1] pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <section className="rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6">
+            <div className="flex flex-col gap-1 border-b border-[#EAE7DE]/12 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#172B3A]">
+                <h2 className="text-base font-semibold text-white">
                   Academic Information
                 </h2>
-                <p className="mt-1 text-xs text-[#516270]">
+                <p className="mt-1 text-xs text-[#A4B0AA]">
                   Your academic information and study notes.
                 </p>
               </div>
               {profile?.updated_at ? (
-                <p className="text-xs text-[#516270]">
+                <p className="text-xs text-[#A4B0AA]">
                   Last updated{" "}
                   {new Date(profile.updated_at).toLocaleDateString(undefined, {
                     year: "numeric",
@@ -271,36 +278,36 @@ export default function StudentProfilePage() {
             {!isEditing ? (
               /* Read-Only View Mode */
               <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
-                <div className="rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] px-4 py-3">
-                  <dt className="text-xs font-medium text-[#516270]">
+                <div className="rounded-lg border border-[#EAE7DE]/12 bg-[#111A18] px-4 py-3">
+                  <dt className="text-xs font-medium text-[#A4B0AA]">
                     Student code
                   </dt>
-                  <dd className="mt-1 font-medium text-[#172B3A]">
+                  <dd className="mt-1 font-medium text-white">
                     {profile?.student_code || "Not added yet"}
                   </dd>
                 </div>
 
-                <div className="rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] px-4 py-3">
-                  <dt className="text-xs font-medium text-[#516270]">School</dt>
-                  <dd className="mt-1 font-medium text-[#172B3A]">
+                <div className="rounded-lg border border-[#EAE7DE]/12 bg-[#111A18] px-4 py-3">
+                  <dt className="text-xs font-medium text-[#A4B0AA]">School</dt>
+                  <dd className="mt-1 font-medium text-white">
                     {formatSchoolName(profile?.school)}
                   </dd>
                 </div>
 
-                <div className="rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] px-4 py-3">
-                  <dt className="text-xs font-medium text-[#516270]">
+                <div className="rounded-lg border border-[#EAE7DE]/12 bg-[#111A18] px-4 py-3">
+                  <dt className="text-xs font-medium text-[#A4B0AA]">
                     Grade level
                   </dt>
-                  <dd className="mt-1 font-medium text-[#172B3A]">
+                  <dd className="mt-1 font-medium text-white">
                     {profile?.grade_level || "Not added yet"}
                   </dd>
                 </div>
 
-                <div className="rounded-lg border border-[#E3E7E1] bg-[#F8F9F6] px-4 py-3 sm:col-span-2">
-                  <dt className="text-xs font-medium text-[#516270]">
+                <div className="rounded-lg border border-[#EAE7DE]/12 bg-[#111A18] px-4 py-3 sm:col-span-2">
+                  <dt className="text-xs font-medium text-[#A4B0AA]">
                     Academic notes
                   </dt>
-                  <dd className="mt-1 whitespace-pre-line leading-relaxed text-[#172B3A]">
+                  <dd className="mt-1 whitespace-pre-line leading-relaxed text-white">
                     {profile?.academic_notes || "No academic notes added yet."}
                   </dd>
                 </div>
@@ -315,7 +322,7 @@ export default function StudentProfilePage() {
                 <div>
                   <label
                     htmlFor="student_code"
-                    className="block text-sm font-medium text-[#172B3A]"
+                    className="block text-sm font-medium text-white"
                   >
                     Student code
                   </label>
@@ -323,11 +330,11 @@ export default function StudentProfilePage() {
                     id="student_code"
                     type="text"
                     {...register("student_code")}
-                    className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                    className="mt-1.5 w-full rounded-md border border-[#EAE7DE]/12 bg-[#202C28] px-3.5 py-2 text-sm text-white focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                     placeholder="Optional student ID"
                   />
                   {errors.student_code ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">
+                    <p className="mt-1 text-xs text-red-400">
                       {errors.student_code.message}
                     </p>
                   ) : null}
@@ -336,21 +343,21 @@ export default function StudentProfilePage() {
                 <div>
                   <label
                     htmlFor="school"
-                    className="block text-sm font-medium text-[#172B3A]"
+                    className="block text-sm font-medium text-white"
                   >
                     School
                   </label>
                   <select
                     id="school"
                     {...register("school")}
-                    className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                    className="mt-1.5 w-full rounded-md border border-[#EAE7DE]/12 bg-[#202C28] px-3.5 py-2 text-sm text-white focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                   >
                     <option value="">Not specified</option>
                     <option value="GP">Gabriel Pereira (GP)</option>
                     <option value="MS">Mousinho da Silveira (MS)</option>
                   </select>
                   {errors.school ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">
+                    <p className="mt-1 text-xs text-red-400">
                       {errors.school.message}
                     </p>
                   ) : null}
@@ -359,7 +366,7 @@ export default function StudentProfilePage() {
                 <div>
                   <label
                     htmlFor="grade_level"
-                    className="block text-sm font-medium text-[#172B3A]"
+                    className="block text-sm font-medium text-white"
                   >
                     Grade level
                   </label>
@@ -367,11 +374,11 @@ export default function StudentProfilePage() {
                     id="grade_level"
                     type="text"
                     {...register("grade_level")}
-                    className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                    className="mt-1.5 w-full rounded-md border border-[#EAE7DE]/12 bg-[#202C28] px-3.5 py-2 text-sm text-white focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                     placeholder="e.g. Grade 11"
                   />
                   {errors.grade_level ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">
+                    <p className="mt-1 text-xs text-red-400">
                       {errors.grade_level.message}
                     </p>
                   ) : null}
@@ -380,7 +387,7 @@ export default function StudentProfilePage() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="academic_notes"
-                    className="block text-sm font-medium text-[#172B3A]"
+                    className="block text-sm font-medium text-white"
                   >
                     Academic notes
                   </label>
@@ -388,39 +395,35 @@ export default function StudentProfilePage() {
                     id="academic_notes"
                     rows={4}
                     {...register("academic_notes")}
-                    className="mt-1.5 w-full rounded-md border border-[#E3E7E1] bg-white px-3.5 py-2 text-sm text-[#172B3A] focus:border-[#16856B] focus:outline-none focus:ring-2 focus:ring-[#16856B]/20"
+                    className="mt-1.5 w-full rounded-md border border-[#EAE7DE]/12 bg-[#202C28] px-3.5 py-2 text-sm text-white focus:border-[#C5A46D] focus:outline-none focus:ring-2 focus:ring-[#C5A46D]/20"
                     placeholder="Study goals, focus subjects, or term notes..."
                   />
                   {errors.academic_notes ? (
-                    <p className="mt-1 text-xs text-[#B91C1C]">
+                    <p className="mt-1 text-xs text-red-400">
                       {errors.academic_notes.message}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-                  <button
+                <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+                  <PopButton
                     type="submit"
+                    variant="sage"
                     disabled={isSubmitting}
-                    className="inline-flex items-center gap-2 rounded-md bg-[#16856B] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#116B56] disabled:opacity-60"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Saving Changes...
-                      </>
-                    ) : (
-                      "Save Changes"
-                    )}
-                  </button>
-                  <button
+                    {isSubmitting ? "Saving Changes..." : "Save Changes"}
+                  </PopButton>
+                  <PopButton
                     type="button"
+                    variant="secondary"
                     onClick={handleCancelEdit}
                     disabled={isSubmitting}
-                    className="rounded-md border border-[#E3E7E1] bg-white px-4 py-2 text-sm font-medium text-[#172B3A] transition-colors hover:bg-[#F1F4EF] disabled:opacity-60"
                   >
                     Cancel
-                  </button>
+                  </PopButton>
+                  {isSubmitting ? (
+                    <KineticTextLoader size="sm" text="Saving your profile" />
+                  ) : null}
                 </div>
               </form>
             )}

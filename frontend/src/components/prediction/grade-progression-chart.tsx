@@ -25,12 +25,12 @@ export function GradeProgressionChart({
   predictedG3,
 }: GradeProgressionChartProps) {
   const data = [
-    { period: "G1 (Actual)", grade: g1, isEstimate: false },
-    { period: "G2 (Actual)", grade: g2, isEstimate: false },
+    { period: "G1 (Historical)", grade: g1, color: "#667B9A" },
+    { period: "G2 (Current)", grade: g2, color: "#EAE7DE" },
     {
       period: "G3 (Estimated)",
       grade: Number(predictedG3.toFixed(2)),
-      isEstimate: true,
+      color: "#8BA99A",
     },
   ];
 
@@ -41,47 +41,47 @@ export function GradeProgressionChart({
           data={data}
           margin={{ top: 12, right: 16, left: -12, bottom: 4 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="#E3E7E1" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="rgba(232, 228, 220, 0.1)"
+          />
           <XAxis
             dataKey="period"
-            tick={{ fontSize: 12, fill: "#516270" }}
-            axisLine={{ stroke: "#E3E7E1" }}
+            tick={{ fontSize: 12, fill: "#A4B0AA" }}
+            axisLine={{ stroke: "rgba(232, 228, 220, 0.16)" }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 20]}
             ticks={[0, 5, 10, 15, 20]}
-            tick={{ fontSize: 12, fill: "#516270" }}
-            axisLine={{ stroke: "#E3E7E1" }}
+            tick={{ fontSize: 12, fill: "#A4B0AA" }}
+            axisLine={{ stroke: "rgba(232, 228, 220, 0.16)" }}
             tickLine={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#FFFFFF",
-              borderColor: "#E3E7E1",
+              backgroundColor: "#202C28",
+              borderColor: "rgba(232, 228, 220, 0.2)",
               borderRadius: "8px",
               fontSize: "12px",
-              color: "#172B3A",
+              color: "#EAE7DE",
             }}
             formatter={(value: number) => [`${value} / 20`, "Grade"]}
           />
           <ReferenceLine
             y={10}
-            stroke="#B45309"
+            stroke="#C5A46D"
             strokeDasharray="4 4"
             label={{
               value: "Pass (10)",
               position: "insideTopRight",
-              fill: "#B45309",
+              fill: "#C5A46D",
               fontSize: 11,
             }}
           />
           <Bar dataKey="grade" radius={[6, 6, 0, 0]} maxBarSize={56}>
             {data.map((entry) => (
-              <Cell
-                key={entry.period}
-                fill={entry.isEstimate ? "#16856B" : "#516270"}
-              />
+              <Cell key={entry.period} fill={entry.color} />
             ))}
           </Bar>
         </BarChart>

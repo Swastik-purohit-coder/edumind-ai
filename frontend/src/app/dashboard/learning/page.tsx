@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { BookOpen, Info } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { StatusBanner } from "@/components/ui/status-banner";
+import { GenerateButton } from "@/components/ui/generate-button";
+import { PopButton } from "@/components/ui/pop-button";
+import { KineticTextLoader } from "@/components/ui/kinetic-text-loader";
 import {
   buildRuleBasedRecommendations,
   classifyPredictedGrade,
@@ -64,14 +66,14 @@ export default function LearningRecommendationsPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div className="border-b border-[#E3E7E1] pb-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#16856B]">
+        <div className="border-b border-[#EAE7DE]/12 pb-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C5A46D]">
             Study Guidance
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#172B3A]">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
             Learning Recommendations
           </h1>
-          <p className="mt-1 text-sm text-[#516270]">
+          <p className="mt-1 text-sm text-[#A4B0AA]">
             Transparent, rule-based study actions derived from your latest
             estimated grade.
           </p>
@@ -84,58 +86,61 @@ export default function LearningRecommendationsPage() {
         />
 
         {isLoading ? (
-          <div className="h-48 animate-pulse rounded-xl border border-[#E3E7E1] bg-white" />
+          <div className="flex h-48 items-center justify-center rounded-xl border border-[#EAE7DE]/12 bg-[#202C28]">
+            <KineticTextLoader size="sm" text="Loading your learning guide" />
+          </div>
         ) : error ? (
           <StatusBanner
             tone="error"
             title="Could not load your latest prediction"
             message={error}
             action={
-              <button
+              <PopButton
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => void loadLatest()}
-                className="rounded-md border border-[#E3E7E1] bg-white px-3 py-1.5 text-xs font-medium text-[#172B3A]"
               >
                 Retry
-              </button>
+              </PopButton>
             }
           />
         ) : !latest ? (
-          <div className="rounded-xl border border-[#E3E7E1] bg-white p-10 text-center">
-            <BookOpen className="mx-auto h-7 w-7 text-[#16856B]" />
-            <h2 className="mt-3 text-base font-semibold text-[#172B3A]">
+          <div className="rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-10 text-center">
+            <BookOpen className="mx-auto h-7 w-7 text-[#C5A46D]" />
+            <h2 className="mt-3 text-base font-semibold text-white">
               Generate a prediction to unlock tailored guidance
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-[#516270]">
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-[#A4B0AA]">
               Once you have at least one predicted G3 grade, structured study
               recommendations will appear here.
             </p>
-            <Link
-              href="/dashboard/predict"
-              className="mt-5 inline-flex items-center rounded-md bg-[#16856B] px-4 py-2 text-sm font-medium text-white"
-            >
-              Predict performance
-            </Link>
+            <div className="mt-5">
+              <GenerateButton
+                href="/dashboard/predict"
+                label="Predict performance"
+              />
+            </div>
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="flex flex-col gap-2 rounded-xl border border-[#E3E7E1] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2 rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs text-[#516270]">
+                <p className="text-xs text-[#A4B0AA]">
                   Based on latest estimate ({new Date(latest.created_at).toLocaleDateString()})
                 </p>
-                <p className="mt-0.5 text-lg font-semibold text-[#172B3A]">
+                <p className="mt-0.5 text-lg font-semibold text-white">
                   Estimated G3: {latest.predicted_grade.toFixed(2)} / 20{" "}
                   {band ? (
-                    <span className="ml-2 text-xs font-medium text-[#516270]">
+                    <span className="ml-2 text-xs font-medium text-[#A4B0AA]">
                       ({band.label})
                     </span>
                   ) : null}
                 </p>
               </div>
               {!context ? (
-                <div className="flex items-center gap-1.5 text-xs text-[#516270]">
-                  <Info className="h-3.5 w-3.5 text-[#16856B]" />
+                <div className="flex items-center gap-1.5 text-xs text-[#A4B0AA]">
+                  <Info className="h-3.5 w-3.5 text-[#C5A46D]" />
                   <span>
                     Run a prediction in this session for absence &amp; study-time
                     specific rules.
@@ -148,26 +153,26 @@ export default function LearningRecommendationsPage() {
               {recommendations.map((rec) => (
                 <article
                   key={rec.id}
-                  className="rounded-xl border border-[#E3E7E1] bg-white p-6"
+                  className="rounded-xl border border-[#EAE7DE]/12 bg-[#202C28] p-6"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#16856B]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A46D]">
                       {rec.category}
                     </span>
-                    <span className="rounded-full border border-[#E3E7E1] bg-[#F8F9F6] px-2.5 py-0.5 text-xs font-medium text-[#516270]">
+                    <span className="rounded-full border border-[#EAE7DE]/12 bg-[#111A18] px-2.5 py-0.5 text-xs font-medium text-[#A4B0AA]">
                       {rec.priority} priority
                     </span>
                   </div>
-                  <h2 className="mt-2 text-base font-semibold text-[#172B3A]">
+                  <h2 className="mt-2 text-base font-semibold text-white">
                     {rec.title}
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#516270]">
+                  <p className="mt-1.5 text-sm text-[#A4B0AA]">
                     {rec.rationale}
                   </p>
-                  <ul className="mt-4 space-y-2 border-t border-[#E3E7E1] pt-4 text-sm text-[#172B3A]">
+                  <ul className="mt-4 space-y-2 border-t border-[#EAE7DE]/12 pt-4 text-sm text-white">
                     {rec.actionSteps.map((step) => (
                       <li key={step} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#16856B]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5A46D] text-[#111A18]" />
                         <span>{step}</span>
                       </li>
                     ))}
